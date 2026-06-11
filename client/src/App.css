@@ -1,0 +1,219 @@
+:root {
+  --bg-dark-base: #0f172a;
+  --panel-dark: #1e293b;
+  --accent-blue: #3b82f6;
+  --text-light: #f8fafc;
+  --text-muted: #94a3b8;
+  --green-success: #10b981;
+  --orange-warn: #f59e0b;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: var(--bg-dark-base);
+  color: var(--text-light);
+}
+
+.crm-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--panel-dark);
+  padding: 1rem 2rem;
+  border-bottom: 1px solid #334155;
+}
+
+.crm-logo {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.crm-logo span {
+  font-size: 0.85rem;
+  color: var(--accent-blue);
+  background: rgba(59, 130, 246, 0.15);
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+  margin-left: 0.5rem;
+}
+
+.crm-container {
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Analytics Tile Setup */
+.analytics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.metric-card {
+  background-color: var(--panel-dark);
+  padding: 1.5rem;
+  border-radius: 12px;
+  border: 1px solid #334155;
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.2);
+}
+
+.metric-card h3 {
+  margin: 0 0 0.5rem 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.metric-num {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.metric-card.total { border-left: 5px solid var(--accent-blue); }
+.metric-card.new { border-left: 5px solid #6366f1; }
+.metric-card.contacted { border-left: 5px solid var(--orange-warn); }
+.metric-card.converted { border-left: 5px solid var(--green-success); }
+
+/* Filters & Controls Row */
+.controls-row {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.search-input {
+  flex: 1;
+  background-color: var(--panel-dark);
+  border: 1px solid #334155;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  color: var(--text-light);
+  font-size: 1rem;
+}
+
+.filter-dropdown {
+  background-color: var(--panel-dark);
+  border: 1px solid #334155;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  color: var(--text-light);
+  font-size: 1rem;
+}
+
+/* Lead Table Design Structure */
+.leads-table-container {
+  background-color: var(--panel-dark);
+  border-radius: 12px;
+  border: 1px solid #334155;
+  overflow-x: auto;
+}
+
+.leads-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.leads-table th, .leads-table td {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #334155;
+}
+
+.leads-table th {
+  background-color: #1e293b90;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+}
+
+.source-badge {
+  background-color: #475569;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+}
+
+/* Pipeline Badges Status */
+.status-pill {
+  padding: 0.3rem 0.7rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.status-pill.new { background: rgba(99, 102, 241, 0.2); color: #818cf8; }
+.status-pill.contacted { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+.status-pill.converted { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+
+/* Buttons Utilities */
+.btn {
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: opacity 0.2s;
+}
+
+.btn:hover { opacity: 0.9; }
+.add-dummy-btn { background-color: var(--accent-blue); color: #fff; }
+.action-btn { background-color: #475569; color: #fff; font-size: 0.85rem; }
+
+/* Modal Action Sheet overlay system styling */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(4px);
+  display: flex; justify-content: center; align-items: center;
+  z-index: 1000;
+}
+
+.crm-modal-card {
+  background-color: var(--panel-dark);
+  padding: 2rem;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 500px;
+  border: 1px solid #475569;
+}
+
+.form-group {
+  margin-bottom: 1.2rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--text-muted);
+}
+
+.form-group select, .form-group textarea {
+  width: 100%;
+  background-color: var(--bg-dark-base);
+  border: 1px solid #334155;
+  border-radius: 6px;
+  color: #fff;
+  padding: 0.6rem;
+  box-sizing: border-box;
+}
+
+.modal-actions-btn {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+}
+
+.save-btn { background-color: var(--green-success); color: #fff; }
+.close-btn { background-color: #ef4444; color: #fff; }
+
+.crm-footer {
+  text-align: center;
+  padding: 2rem;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
